@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>For You</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="stars" aria-hidden="true"></div>
+    <div id="bgText" aria-hidden="true"></div>
+
+    <div id="intro" class="intro" role="dialog" aria-modal="true">
+      <div class="intro-card">
+        <div class="intro-badge">
+          <i class="ri-sparkling-2-fill" aria-hidden="true"></i>
+          <span>For You</span>
+        </div>
+
+        <div class="intro-cat" aria-hidden="true">
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="fur" x1="52" y1="48" x2="192" y2="208" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFD89A" />
+                <stop offset="0.45" stop-color="#FFC6E3" />
+                <stop offset="1" stop-color="#BDA6FF" />
+              </linearGradient>
+              <linearGradient id="fur2" x1="64" y1="72" x2="172" y2="182" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFF2D9" stop-opacity="0.95" />
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M62 84c8-20 26-34 48-34h20c22 0 40 14 48 34l10-22c3-7 12-10 19-5 7 4 10 12 6 19l-16 29c2 6 3 13 3 20 0 46-36 84-80 84h-6c-44 0-80-38-80-84 0-7 1-14 3-20L20 76c-4-7-1-15 6-19 7-5 16-2 19 5l10 22Z"
+              fill="url(#fur)"
+              opacity="0.92"
+            />
+            <path
+              d="M120 210c44 0 80-38 80-84 0-7-1-14-3-20l-10 4c-11 5-19 13-23 24-4 10-6 22-7 35-1 13-5 24-14 32-8 7-18 11-29 11h-6c-11 0-21-4-29-11-9-8-13-19-14-32-1-13-3-25-7-35-4-11-12-19-23-24l-10-4c-2 6-3 13-3 20 0 46 36 84 80 84h6Z"
+              fill="url(#fur2)"
+              opacity="0.55"
+            />
+
+            <path d="M76 70 48 38c-3-3-3-8 0-11 3-3 8-3 11 0l29 24-12 19Z" fill="#FFD3A6" opacity="0.85" />
+            <path d="M164 70l28-32c3-3 3-8 0-11-3-3-8-3-11 0l-29 24 12 19Z" fill="#FFC0DE" opacity="0.85" />
+
+            <circle cx="96" cy="118" r="10" fill="#0F1428" class="cat-eye" />
+            <circle cx="144" cy="118" r="10" fill="#0F1428" class="cat-eye cat-eye--delay" />
+            <circle cx="93" cy="114" r="3" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="141" cy="114" r="3" fill="#FFFFFF" opacity="0.85" />
+
+            <path d="M120 126c6 0 10 5 10 11 0 7-5 12-12 12-7 0-12-5-12-12 0-6 4-11 10-11h4Z" fill="#FF7FAE" opacity="0.9" />
+            <path d="M108 146c4 4 8 6 12 6s8-2 12-6" stroke="#0F1428" stroke-width="6" stroke-linecap="round" opacity="0.65" />
+
+            <path d="M76 130c-12 4-22 10-30 20" stroke="#0F1428" stroke-width="6" stroke-linecap="round" opacity="0.25" />
+            <path d="M164 130c12 4 22 10 30 20" stroke="#0F1428" stroke-width="6" stroke-linecap="round" opacity="0.25" />
+
+            <path d="M188 86c18 10 26 28 20 46-3 8-8 14-15 18" stroke="#BDA6FF" stroke-width="10" stroke-linecap="round" opacity="0.65" />
+
+            <path d="M58 60l-10-12" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.55" />
+            <path d="M182 60l10-12" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.55" />
+            <path d="M206 110l14-4" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.38" />
+          </svg>
+        </div>
+
+        <img
+          class="intro-emoji"
+          src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f63b.png"
+          alt="猫猫"
+          loading="lazy"
+        />
+
+        <h1 class="intro-title">你愿意和我携手走完一生吗？</h1>
+        <p class="intro-sub">我们把每一秒都写进星光里。</p>
+
+        <div class="buttons">
+          <button id="acceptButton" class="btn primary" type="button">
+            <i class="ri-heart-3-fill" aria-hidden="true"></i>
+            <span>可以</span>
+          </button>
+          <button id="rejectButton" class="btn ghost" type="button">
+            <i class="ri-close-line" aria-hidden="true"></i>
+            <span>拒绝</span>
+          </button>
+        </div>
+
+        <p class="intro-tip">提示：拒绝按钮会有点害羞。</p>
+      </div>
+    </div>
+
+    <main id="app" class="app" hidden>
+      <header class="hero">
+        <div class="hero-left">
+          <div class="kicker">写给我们的宇宙</div>
+          <h2 class="hero-title">时间有了名字，星河有了方向。</h2>
+          <p class="hero-desc">
+            这里记录我们走过的每一个瞬间：从第一次心动，到下一次拥抱。
+          </p>
+
+          <div class="hero-stats" aria-label="我们的数据">
+            <div class="stat">
+              <div class="stat-value" id="sinceDays">—</div>
+              <div class="stat-label">已相伴（天）</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="untilDays">—</div>
+              <div class="stat-label">距下个纪念日（天）</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="messageCount">0</div>
+              <div class="stat-label">记忆片段</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="focusWriteBtn" class="btn subtle" type="button">
+              <i class="ri-quill-pen-line" aria-hidden="true"></i>
+              <span>写下一句</span>
+            </button>
+            <button id="toggleAmbientBtn" class="btn subtle" type="button">
+              <i class="ri-blur-off-line" aria-hidden="true"></i>
+              <span>关闭氛围</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <section class="glass-panel" aria-label="时间胶囊">
+            <div class="panel-head">
+              <div class="panel-title">
+                <i class="ri-timer-flash-line" aria-hidden="true"></i>
+                <span>时间胶囊</span>
+              </div>
+              <div class="panel-note" id="timeNote">未设置时间锚点</div>
+            </div>
+
+            <div id="countdown" class="countdown">请先设置时间锚点</div>
+
+            <div class="settings">
+              <div class="field">
+                <label for="startDateInput">我们的开始</label>
+                <input id="startDateInput" type="datetime-local" />
+              </div>
+              <div class="field">
+                <label for="anniversaryInput">下个纪念日</label>
+                <input id="anniversaryInput" type="date" />
+              </div>
+              <div class="field actions">
+                <button id="saveDatesButton" class="btn primary small" type="button">
+                  <i class="ri-save-3-line" aria-hidden="true"></i>
+                  <span>保存</span>
+                </button>
+                <button id="resetButton" class="btn ghost small" type="button">
+                  <i class="ri-refresh-line" aria-hidden="true"></i>
+                  <span>重置</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </header>
+
+      <section class="bento" aria-label="我们的故事">
+        <section class="card quote" aria-label="今日一句">
+          <div class="card-head">
+            <div class="card-title">
+              <i class="ri-sparkling-line" aria-hidden="true"></i>
+              <span>今日一句</span>
+            </div>
+            <button id="newLineBtn" class="btn ghost small" type="button">
+              <i class="ri-shuffle-line" aria-hidden="true"></i>
+              <span>换一句</span>
+            </button>
+          </div>
+          <div id="dailyLine" class="quote-text">愿我们把平凡的日子，过成闪光的诗。</div>
+        </section>
+
+        <section class="card vow" aria-label="我们的约定">
+          <div class="card-head">
+            <div class="card-title">
+              <i class="ri-heart-3-line" aria-hidden="true"></i>
+              <span>我们的约定</span>
+            </div>
+          </div>
+          <div class="vow-grid">
+            <div class="vow-item">
+              <div class="vow-k">认真</div>
+              <div class="vow-v">把每一次争吵，都变成更懂彼此的机会。</div>
+            </div>
+            <div class="vow-item">
+              <div class="vow-k">温柔</div>
+              <div class="vow-v">在所有忙碌里，也留一份只属于你的偏爱。</div>
+            </div>
+            <div class="vow-item">
+              <div class="vow-k">浪漫</div>
+              <div class="vow-v">把仪式感藏在日常，让爱一直有回声。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card memory" aria-label="记忆板">
+          <div class="card-head">
+            <div class="card-title">
+              <i class="ri-book-open-line" aria-hidden="true"></i>
+              <span>记忆板</span>
+            </div>
+            <div class="memory-actions">
+              <button id="exportButton" class="btn ghost small" type="button">
+                <i class="ri-download-2-line" aria-hidden="true"></i>
+                <span>导出</span>
+              </button>
+              <button id="clearButton" class="btn ghost small" type="button">
+                <i class="ri-delete-bin-6-line" aria-hidden="true"></i>
+                <span>清空</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="messageForm" class="message-form">
+            <textarea
+              id="messageInput"
+              placeholder="写下一句属于我们的记忆…"
+              rows="3"
+            ></textarea>
+            <div class="form-actions">
+              <div class="hint" id="inputHint">支持回车提交（Shift+Enter 换行）</div>
+              <button class="btn primary" type="submit">
+                <i class="ri-send-plane-2-line" aria-hidden="true"></i>
+                <span>记录</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="messages" class="messages" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-title">For You</div>
+          <div class="footer-sub">愿我们永远热烈、永远真诚。</div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
